@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>English with Cian – Professeur d'Anglais Certifié CELTA | La Rochelle & En Ligne</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy: #0d1b2a;
+      --deep: #152638;
+      --ocean: #1a3a5c;
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --cream: #f5f0e8;
+      --ivory: #faf8f3;
+      --emerald: #2d6a4f;
+      --mist: #8fa8bb;
+      --text: #1a2533;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--ivory);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(13, 27, 42, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+      transition: all 0.3s ease;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 600;
+      color: var(--gold-light); letter-spacing: 0.04em;
+    }
+    .nav-logo span { color: var(--mist); font-style: italic; font-weight: 400; font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      color: rgba(245, 240, 232, 0.75);
+      text-decoration: none; font-size: 0.85rem; font-weight: 400;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      transition: color 0.25s ease; position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -3px; left: 0; right: 0;
+      height: 1px; background: var(--gold);
+      transform: scaleX(0); transition: transform 0.3s ease;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-cta {
+      background: var(--gold); color: var(--navy);
+      padding: 0.6rem 1.4rem; border-radius: 2px;
+      font-size: 0.82rem; font-weight: 500; letter-spacing: 0.06em;
+      text-decoration: none; text-transform: uppercase;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+    .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: var(--navy);
+      display: grid; grid-template-columns: 1fr 1fr;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 50%, rgba(26,58,92,0.6) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(45,106,79,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 80% 10%, rgba(201,168,76,0.08) 0%, transparent 60%);
+    }
+    .hero-grid-overlay {
+      position: absolute; inset: 0; opacity: 0.04;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.8) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.8) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 8rem 4rem 6rem 4rem; position: relative; z-index: 2;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.35);
+      border-radius: 100px; padding: 0.4rem 1rem;
+      color: var(--gold-light); font-size: 0.78rem; letter-spacing: 0.1em;
+      text-transform: uppercase; font-weight: 500;
+      width: fit-content; margin-bottom: 2rem;
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero-badge .dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; animation: pulse 2s ease infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      font-weight: 800; line-height: 1.08;
+      color: var(--cream); margin-bottom: 1rem;
+      animation: fadeUp 0.8s 0.15s ease both;
+    }
+    .hero-title em { color: var(--gold-light); font-style: italic; }
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 300; font-style: italic;
+      color: var(--mist); margin-bottom: 2rem;
+      animation: fadeUp 0.8s 0.25s ease both;
+    }
+    .hero-desc {
+      font-size: 0.97rem; line-height: 1.75;
+      color: rgba(245,240,232,0.65); max-width: 440px;
+      margin-bottom: 3rem;
+      animation: fadeUp 0.8s 0.35s ease both;
+    }
+    .hero-actions {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp 0.8s 0.45s ease both;
+    }
+    .btn-primary {
+      background: var(--gold); color: var(--navy);
+      padding: 0.9rem 2rem; border-radius: 2px;
+      font-size: 0.88rem; font-weight: 500; letter-spacing: 0.06em;
+      text-decoration: none; text-transform: uppercase;
+      transition: all 0.25s ease; display: inline-block;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,0.3); }
+    .btn-outline {
+      border: 1px solid rgba(143,168,187,0.4); color: var(--mist);
+      padding: 0.9rem 2rem; border-radius: 2px;
+      font-size: 0.88rem; font-weight: 400; letter-spacing: 0.06em;
+      text-decoration: none; text-transform: uppercase;
+      transition: all 0.25s ease; display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--mist); color: var(--cream); transform: translateY(-2px); }
+
+    .hero-stats {
+      display: flex; gap: 2.5rem; margin-top: 4rem; padding-top: 2.5rem;
+      border-top: 1px solid rgba(143,168,187,0.15);
+      animation: fadeUp 0.8s 0.55s ease both;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 600; color: var(--gold-light);
+    }
+    .stat-label { font-size: 0.78rem; color: var(--mist); letter-spacing: 0.05em; margin-top: 0.2rem; }
+
+    .hero-right {
+      display: flex; align-items: center; justify-content: center;
+      position: relative; z-index: 2;
+      padding: 8rem 4rem 6rem 2rem;
+    }
+    .hero-card {
+      background: rgba(21,38,56,0.7);
+      border: 1px solid rgba(143,168,187,0.15);
+      border-radius: 4px; padding: 2.5rem;
+      backdrop-filter: blur(8px);
+      max-width: 380px; width: 100%;
+      animation: fadeUp 0.8s 0.3s ease both;
+      position: relative;
+    }
+    .hero-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--emerald), var(--gold), var(--ocean));
+    }
+    .card-flag { font-size: 2rem; margin-bottom: 1.2rem; }
+    .card-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem; font-style: italic; font-weight: 400;
+      color: var(--cream); line-height: 1.65; margin-bottom: 1.8rem;
+    }
+    .card-divider { height: 1px; background: rgba(143,168,187,0.15); margin-bottom: 1.8rem; }
+    .card-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .tag {
+      background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.25);
+      color: var(--gold-light); font-size: 0.75rem;
+      padding: 0.35rem 0.8rem; border-radius: 100px; letter-spacing: 0.05em;
+    }
+    .tag.green { background: rgba(45,106,79,0.15); border-color: rgba(45,106,79,0.35); color: #6bbd9a; }
+    .tag.blue { background: rgba(143,168,187,0.1); border-color: rgba(143,168,187,0.25); color: var(--mist); }
+
+    .scroll-hint {
+      position: absolute; bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%); z-index: 2;
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      color: rgba(143,168,187,0.5); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+      animation: fadeUp 1s 1s ease both;
+    }
+    .scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(var(--mist), transparent);
+      animation: scrollDown 1.5s ease infinite;
+    }
+    @keyframes scrollDown { 0%{transform:scaleY(0);transform-origin:top} 50%{transform:scaleY(1);transform-origin:top} 51%{transform:scaleY(1);transform-origin:bottom} 100%{transform:scaleY(0);transform-origin:bottom} }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+    /* ── ABOUT ── */
+    #about {
+      padding: 7rem 4rem;
+      background: var(--cream);
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 6rem; align-items: center;
+    }
+    .section-label {
+      font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--gold); font-weight: 500; margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700; line-height: 1.15; color: var(--navy);
+      margin-bottom: 1.5rem;
+    }
+    .section-title em { font-style: italic; color: var(--ocean); }
+    .about-text {
+      font-size: 0.97rem; line-height: 1.85;
+      color: #4a5568; margin-bottom: 1.5rem;
+    }
+    .about-highlights {
+      display: grid; gap: 1rem; margin-top: 2rem;
+    }
+    .highlight-item {
+      display: flex; align-items: flex-start; gap: 1rem;
+      background: white; padding: 1.2rem 1.4rem;
+      border-left: 3px solid var(--gold); border-radius: 0 2px 2px 0;
+      box-shadow: 0 2px 8px rgba(13,27,42,0.06);
+    }
+    .highlight-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 0.1rem; }
+    .highlight-text strong { display: block; font-size: 0.88rem; font-weight: 500; color: var(--navy); margin-bottom: 0.2rem; }
+    .highlight-text span { font-size: 0.83rem; color: #718096; }
+
+    .about-visual {
+      position: relative;
+    }
+    .about-map-card {
+      background: var(--navy); border-radius: 4px; padding: 2.5rem;
+      position: relative; overflow: hidden;
+      box-shadow: 0 20px 60px rgba(13,27,42,0.2);
+    }
+    .about-map-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 30% 70%, rgba(45,106,79,0.15) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 20%, rgba(201,168,76,0.08) 0%, transparent 50%);
+    }
+    .map-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; color: var(--cream); margin-bottom: 2rem; position: relative;
+    }
+    .location-item {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem 0; border-bottom: 1px solid rgba(143,168,187,0.1);
+      position: relative;
+    }
+    .location-item:last-child { border-bottom: none; }
+    .loc-dot {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; flex-shrink: 0;
+    }
+    .loc-dot.ireland { background: rgba(45,106,79,0.2); border: 1px solid rgba(45,106,79,0.4); }
+    .loc-dot.rochelle { background: rgba(26,58,92,0.4); border: 1px solid rgba(143,168,187,0.3); }
+    .loc-dot.online { background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.3); }
+    .loc-info strong { display: block; font-size: 0.9rem; color: var(--cream); font-weight: 500; }
+    .loc-info span { font-size: 0.8rem; color: var(--mist); }
+    .celta-badge {
+      margin-top: 2rem; padding: 1.2rem;
+      background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 2px; display: flex; align-items: center; gap: 1rem;
+      position: relative;
+    }
+    .celta-icon { font-size: 2rem; }
+    .celta-info strong { display: block; font-size: 0.9rem; color: var(--gold-light); font-weight: 500; }
+    .celta-info span { font-size: 0.78rem; color: rgba(143,168,187,0.8); }
+
+    /* ── SERVICES ── */
+    #services {
+      padding: 7rem 4rem;
+      background: var(--navy);
+      position: relative; overflow: hidden;
+    }
+    #services::before {
+      content: ''; position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 90% 50%, rgba(26,58,92,0.5) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 10% 20%, rgba(45,106,79,0.1) 0%, transparent 50%);
+    }
+    .services-header {
+      text-align: center; max-width: 600px; margin: 0 auto 4rem;
+      position: relative;
+    }
+    .services-header .section-title { color: var(--cream); }
+    .services-header .section-title em { color: var(--gold-light); }
+    .services-header p { color: var(--mist); font-size: 0.97rem; line-height: 1.7; }
+
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem; position: relative;
+    }
+    .service-card {
+      background: rgba(21,38,56,0.6);
+      border: 1px solid rgba(143,168,187,0.12);
+      padding: 2.2rem; border-radius: 4px;
+      transition: all 0.3s ease; cursor: default;
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: var(--gold); transform: scaleX(0); transition: transform 0.3s ease;
+    }
+    .service-card:hover { transform: translateY(-4px); border-color: rgba(201,168,76,0.25); box-shadow: 0 16px 40px rgba(0,0,0,0.3); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon { font-size: 2rem; margin-bottom: 1.2rem; }
+    .service-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; font-weight: 600; color: var(--cream);
+      margin-bottom: 0.8rem;
+    }
+    .service-desc { font-size: 0.87rem; line-height: 1.75; color: rgba(143,168,187,0.8); margin-bottom: 1.5rem; }
+    .service-features { list-style: none; }
+    .service-features li {
+      font-size: 0.82rem; color: var(--mist); padding: 0.4rem 0;
+      border-bottom: 1px solid rgba(143,168,187,0.08);
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .service-features li:last-child { border: none; }
+    .service-features li::before { content: '–'; color: var(--gold); font-weight: 300; }
+
+    /* ── MÉTHODE ── */
+    #methode {
+      padding: 7rem 4rem;
+      background: var(--ivory);
+    }
+    .methode-inner {
+      max-width: 1100px; margin: 0 auto;
+    }
+    .methode-header { text-align: center; margin-bottom: 4rem; }
+    .steps {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1px; background: rgba(13,27,42,0.08);
+      border-radius: 4px; overflow: hidden;
+    }
+    .step {
+      background: white; padding: 2.5rem 2rem;
+      position: relative; transition: background 0.3s;
+    }
+    .step:hover { background: var(--cream); }
+    .step-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem; font-weight: 800;
+      color: rgba(13,27,42,0.06); line-height: 1;
+      margin-bottom: 1rem;
+    }
+    .step-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; font-weight: 600; color: var(--navy);
+      margin-bottom: 0.7rem;
+    }
+    .step-desc { font-size: 0.85rem; line-height: 1.7; color: #718096; }
+    .step-accent {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--emerald));
+      transform: scaleX(0); transition: transform 0.3s ease; transform-origin: left;
+    }
+    .step:hover .step-accent { transform: scaleX(1); }
+
+    /* ── TARIFS ── */
+    #tarifs {
+      padding: 7rem 4rem;
+      background: var(--cream);
+    }
+    .tarifs-header { text-align: center; margin-bottom: 4rem; }
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem; max-width: 960px; margin: 0 auto;
+    }
+    .price-card {
+      background: white; border-radius: 4px; padding: 2.5rem;
+      border: 1px solid rgba(13,27,42,0.08);
+      box-shadow: 0 2px 16px rgba(13,27,42,0.06);
+      position: relative; transition: all 0.3s ease;
+    }
+    .price-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(13,27,42,0.12); }
+    .price-card.featured {
+      background: var(--navy); border-color: var(--gold);
+      box-shadow: 0 8px 32px rgba(13,27,42,0.2);
+    }
+    .featured-badge {
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      background: var(--gold); color: var(--navy);
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; padding: 0.3rem 1rem; border-radius: 100px;
+    }
+    .price-tier { font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; color: var(--gold); margin-bottom: 0.8rem; }
+    .price-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem;
+      color: var(--navy);
+    }
+    .price-card.featured .price-name { color: var(--cream); }
+    .price-amount {
+      font-size: 2.8rem; font-weight: 300; color: var(--navy);
+      line-height: 1; margin: 1.2rem 0 0.3rem;
+    }
+    .price-card.featured .price-amount { color: var(--gold-light); }
+    .price-amount sup { font-size: 1.2rem; font-weight: 400; }
+    .price-unit { font-size: 0.82rem; color: #718096; margin-bottom: 1.5rem; }
+    .price-card.featured .price-unit { color: var(--mist); }
+    .price-divider { height: 1px; background: rgba(13,27,42,0.08); margin-bottom: 1.5rem; }
+    .price-card.featured .price-divider { background: rgba(143,168,187,0.15); }
+    .price-features { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+    .price-features li { font-size: 0.85rem; color: #4a5568; display: flex; align-items: center; gap: 0.7rem; }
+    .price-card.featured .price-features li { color: var(--mist); }
+    .price-features li::before { content: '✓'; color: var(--gold); font-weight: 600; font-size: 0.8rem; }
+    .price-cta {
+      display: block; text-align: center; margin-top: 2rem;
+      padding: 0.85rem; border-radius: 2px;
+      font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em;
+      text-decoration: none; text-transform: uppercase; transition: all 0.25s;
+      border: 1px solid rgba(13,27,42,0.15); color: var(--navy);
+    }
+    .price-cta:hover { background: var(--navy); color: white; border-color: var(--navy); }
+    .price-card.featured .price-cta { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+    .price-card.featured .price-cta:hover { background: var(--gold-light); border-color: var(--gold-light); }
+
+    /* ── TESTIMONIALS ── */
+    #temoignages {
+      padding: 7rem 4rem;
+      background: var(--navy);
+      position: relative; overflow: hidden;
+    }
+    #temoignages::before {
+      content: '"'; position: absolute; top: -1rem; left: 3rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 20rem; color: rgba(201,168,76,0.04);
+      line-height: 1; pointer-events: none;
+    }
+    .testi-header { text-align: center; margin-bottom: 4rem; }
+    .testi-header .section-title { color: var(--cream); }
+    .testi-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .testi-card {
+      background: rgba(21,38,56,0.6); border: 1px solid rgba(143,168,187,0.12);
+      border-radius: 4px; padding: 2rem;
+    }
+    .testi-stars { color: var(--gold); margin-bottom: 1.2rem; font-size: 0.9rem; }
+    .testi-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.08rem; font-style: italic; color: var(--cream);
+      line-height: 1.75; margin-bottom: 1.5rem;
+    }
+    .testi-author { display: flex; align-items: center; gap: 0.8rem; }
+    .testi-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: rgba(201,168,76,0.2); border: 1px solid rgba(201,168,76,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+    .testi-name { font-size: 0.85rem; font-weight: 500; color: var(--cream); }
+    .testi-role { font-size: 0.78rem; color: var(--mist); }
+
+    /* ── CONTACT ── */
+    #contact {
+      padding: 7rem 4rem;
+      background: var(--ivory);
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 6rem; align-items: start;
+    }
+    .contact-info { }
+    .contact-info p { font-size: 0.97rem; line-height: 1.8; color: #4a5568; margin-bottom: 2.5rem; }
+    .contact-methods { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-method {
+      display: flex; align-items: center; gap: 1.2rem;
+      padding: 1.2rem 1.5rem;
+      background: white; border-radius: 2px;
+      border: 1px solid rgba(13,27,42,0.07);
+      transition: all 0.25s ease; text-decoration: none;
+      box-shadow: 0 2px 8px rgba(13,27,42,0.04);
+    }
+    .contact-method:hover { border-color: var(--gold); transform: translateX(4px); box-shadow: 0 4px 16px rgba(13,27,42,0.08); }
+    .method-icon { font-size: 1.3rem; width: 42px; height: 42px; background: rgba(201,168,76,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .method-label { font-size: 0.78rem; color: #718096; text-transform: uppercase; letter-spacing: 0.08em; }
+    .method-value { font-size: 0.9rem; font-weight: 500; color: var(--navy); }
+
+    .contact-form {
+      background: white; border-radius: 4px; padding: 3rem;
+      border: 1px solid rgba(13,27,42,0.07);
+      box-shadow: 0 4px 24px rgba(13,27,42,0.06);
+    }
+    .form-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 600; color: var(--navy);
+      margin-bottom: 2rem;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
+    .form-group label { font-size: 0.78rem; font-weight: 500; color: #4a5568; letter-spacing: 0.05em; text-transform: uppercase; }
+    .form-group input, .form-group select, .form-group textarea {
+      padding: 0.85rem 1rem; border: 1px solid rgba(13,27,42,0.12);
+      border-radius: 2px; font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; color: var(--navy); background: var(--ivory);
+      transition: border-color 0.25s ease; outline: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--gold);
+    }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-submit {
+      width: 100%; background: var(--navy); color: var(--cream);
+      padding: 1rem; border: none; border-radius: 2px; cursor: pointer;
+      font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+      font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+      transition: all 0.25s ease;
+    }
+    .form-submit:hover { background: var(--ocean); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(13,27,42,0.15); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #090f17; padding: 3rem 4rem;
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1px solid rgba(143,168,187,0.1);
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; color: var(--gold-light); font-weight: 600;
+    }
+    .footer-logo span { display: block; font-size: 0.78rem; color: var(--mist); font-weight: 300; margin-top: 0.2rem; font-family: 'DM Sans', sans-serif; letter-spacing: 0.05em; }
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a { font-size: 0.82rem; color: rgba(143,168,187,0.6); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--mist); }
+    .footer-copy { font-size: 0.78rem; color: rgba(143,168,187,0.4); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      nav { padding: 1.2rem 2rem; }
+      .nav-links { gap: 1.5rem; }
+      #hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      #about, #contact { grid-template-columns: 1fr; gap: 3rem; }
+      .services-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .testi-grid { grid-template-columns: 1fr 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      #hero, #about, #services, #methode, #tarifs, #temoignages, #contact { padding: 5rem 2rem; }
+    }
+    @media (max-width: 640px) {
+      nav { padding: 1rem; }
+      .nav-links { display: none; }
+      .hero-left { padding: 6rem 1.5rem 4rem; }
+      .hero-stats { flex-direction: column; gap: 1.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">English with Cian <span>Professeur Certifié CELTA</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#services">Cours</a></li>
+    <li><a href="#tarifs">Tarifs</a></li>
+    <li><a href="#temoignages">Avis</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Cours d'essai</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-overlay"></div>
+  <div class="hero-left">
+    <div class="hero-badge"><span class="dot"></span> Certifié CELTA · Cambridge University</div>
+    <h1 class="hero-title">L'anglais <em>authentique</em>, par un natif irlandais</h1>
+    <p class="hero-subtitle">À La Rochelle &amp; en ligne — partout dans le monde</p>
+    <p class="hero-desc">Des cours personnalisés avec un professeur natif irlandais, certifié CELTA. De la conversation quotidienne aux préparations aux examens, progressez avec une méthode éprouvée et une approche humaine.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Réserver un cours d'essai</a>
+      <a href="#services" class="btn-outline">Découvrir les cours</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Années d'expérience</div>
+      </div>
+      <div>
+        <div class="stat-num">200+</div>
+        <div class="stat-label">Élèves formés</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Natif irlandais</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="card-flag">🇮🇪</div>
+      <p class="card-quote">« L'anglais s'apprend mieux en parlant avec un vrai natif, dans un cadre chaleureux et bienveillant. »</p>
+      <div class="card-divider"></div>
+      <div class="card-tags">
+        <span class="tag">CELTA Certifié</span>
+        <span class="tag green">Natif Irlandais</span>
+        <span class="tag blue">La Rochelle</span>
+        <span class="tag blue">En ligne</span>
+        <span class="tag">Business English</span>
+        <span class="tag green">IELTS / TOEFL</span>
+        <span class="tag">Conversation</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Découvrir
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div>
+    <div class="section-label">À propos</div>
+    <h2 class="section-title">Votre professeur natif <em>irlandais</em></h2>
+    <p class="about-text">Je m'appelle Cian, je suis irlandais et je vis à La Rochelle depuis plusieurs années. Passionné par l'enseignement, j'ai obtenu ma certification <strong>CELTA de l'Université de Cambridge</strong> — la référence mondiale en formation d'enseignants d'anglais langue étrangère.</p>
+    <p class="about-text">Chaque cours est adapté à vos besoins spécifiques, que vous soyez débutant ou avancé, que vous appreniez pour le travail, les voyages, les examens ou simplement par plaisir.</p>
+    <div class="about-highlights">
+      <div class="highlight-item">
+        <div class="highlight-icon">🎓</div>
+        <div class="highlight-text">
+          <strong>Certification CELTA – Université de Cambridge</strong>
+          <span>La qualification d'enseignement la plus reconnue au monde pour l'anglais</span>
+        </div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon">🇮🇪</div>
+        <div class="highlight-text">
+          <strong>Locuteur natif irlandais</strong>
+          <span>Maîtrisez l'accent, les expressions idiomatiques et la culture anglophone</span>
+        </div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon">🎯</div>
+        <div class="highlight-text">
+          <strong>Approche personnalisée</strong>
+          <span>Chaque élève est unique — votre programme est fait sur mesure</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="about-visual">
+    <div class="about-map-card">
+      <div class="map-title">🌍 Cours disponibles</div>
+      <div class="location-item">
+        <div class="loc-dot ireland">🇮🇪</div>
+        <div class="loc-info">
+          <strong>Irlande – Pays d'origine</strong>
+          <span>Accent irlandais authentique, culture &amp; expressions</span>
+        </div>
+      </div>
+      <div class="location-item">
+        <div class="loc-dot rochelle">⚓</div>
+        <div class="loc-info">
+          <strong>La Rochelle – En présentiel</strong>
+          <span>Cours à domicile, en café ou dans votre entreprise</span>
+        </div>
+      </div>
+      <div class="location-item">
+        <div class="loc-dot online">💻</div>
+        <div class="loc-info">
+          <strong>En ligne – Partout dans le monde</strong>
+          <span>Zoom, Teams ou Google Meet — flexible &amp; efficace</span>
+        </div>
+      </div>
+      <div class="celta-badge">
+        <div class="celta-icon">📜</div>
+        <div class="celta-info">
+          <strong>Certifié CELTA – Cambridge</strong>
+          <span>Certificate in English Language Teaching to Adults</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header">
+    <div class="section-label" style="color:var(--gold)">Mes cours</div>
+    <h2 class="section-title">Des cours pour <em>chaque besoin</em></h2>
+    <p>Que vous soyez professionnel, étudiant ou simplement curieux, je propose des cours adaptés à tous les niveaux et objectifs.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">💬</div>
+      <div class="service-title">Conversation &amp; Fluidité</div>
+      <p class="service-desc">Gagnez en confiance et en naturel. Parlez sans hésiter grâce à des sessions de conversation authentiques sur des sujets qui vous intéressent.</p>
+      <ul class="service-features">
+        <li>Discussions libres et thématiques</li>
+        <li>Correction douce et progressive</li>
+        <li>Expressions idiomatiques irlandaises</li>
+        <li>Tous niveaux bienvenus</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💼</div>
+      <div class="service-title">Business English</div>
+      <p class="service-desc">Emails professionnels, réunions, présentations, négociations… Maîtrisez l'anglais des affaires pour booster votre carrière.</p>
+      <ul class="service-features">
+        <li>Anglais des réunions &amp; conférences</li>
+        <li>Rédaction d'emails professionnels</li>
+        <li>Présentations &amp; pitchs</li>
+        <li>Vocabulaire sectoriel</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📝</div>
+      <div class="service-title">Examens &amp; Certifications</div>
+      <p class="service-desc">Préparez IELTS, TOEFL, TOEIC, Cambridge (B2/C1/C2) ou tout autre examen avec un professeur qui connaît ces tests en profondeur.</p>
+      <ul class="service-features">
+        <li>IELTS &amp; TOEFL</li>
+        <li>TOEIC</li>
+        <li>Cambridge B2, C1, C2</li>
+        <li>Stratégies de réussite</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🧒</div>
+      <div class="service-title">Cours pour Enfants &amp; Ados</div>
+      <p class="service-desc">Des cours ludiques et dynamiques pour les plus jeunes, adaptés au programme scolaire français et aux besoins spécifiques de chaque élève.</p>
+      <ul class="service-features">
+        <li>Aide aux devoirs</li>
+        <li>Préparation aux brevets &amp; bac</li>
+        <li>Méthodes interactives</li>
+        <li>Dès 6 ans</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏢</div>
+      <div class="service-title">Cours en Entreprise</div>
+      <p class="service-desc">Formation sur mesure pour vos équipes. Ateliers collectifs ou séances individuelles directement dans vos locaux ou en visioconférence.</p>
+      <ul class="service-features">
+        <li>Audit linguistique initial</li>
+        <li>Programme personnalisé</li>
+        <li>Attestation de formation</li>
+        <li>CPF &amp; OPCO éligible possible</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✈️</div>
+      <div class="service-title">Anglais Intensif / Voyage</div>
+      <p class="service-desc">Partez en voyage linguistique armé d'un anglais solide. Programme intensif pour acquérir les bases essentielles rapidement.</p>
+      <ul class="service-features">
+        <li>Vocabulaire pratique du quotidien</li>
+        <li>Situations réelles simulées</li>
+        <li>Prononciation claire</li>
+        <li>Programme court possible</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- MÉTHODE -->
+<section id="methode">
+  <div class="methode-inner">
+    <div class="methode-header">
+      <div class="section-label">Ma méthode</div>
+      <h2 class="section-title">Comment ça <em>fonctionne</em> ?</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-title">Premier contact</div>
+        <p class="step-desc">Un échange gratuit de 20 minutes pour faire connaissance, évaluer votre niveau et comprendre vos objectifs.</p>
+        <div class="step-accent"></div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-title">Programme sur mesure</div>
+        <p class="step-desc">Je conçois un parcours personnalisé selon vos besoins, votre rythme et vos objectifs précis.</p>
+        <div class="step-accent"></div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-title">Cours réguliers</div>
+        <p class="step-desc">Des séances dynamiques et structurées, en présentiel à La Rochelle ou en ligne, selon votre convenance.</p>
+        <div class="step-accent"></div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-title">Progrès mesurables</div>
+        <p class="step-desc">Bilans réguliers, retours détaillés et ajustements continus pour garantir votre progression.</p>
+        <div class="step-accent"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TARIFS -->
+<section id="tarifs">
+  <div class="tarifs-header">
+    <div class="section-label">Tarifs</div>
+    <h2 class="section-title">Des formules <em>flexibles</em></h2>
+    <p style="color:#718096;font-size:0.95rem;margin-top:0.5rem">Premier cours d'essai offert · Sans engagement · Paiement par virement ou PayPal</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="price-tier">Particulier</div>
+      <div class="price-name">Cours individuel</div>
+      <div class="price-amount"><sup>€</sup>40</div>
+      <div class="price-unit">par heure · en ligne</div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li>1 heure de cours</li>
+        <li>Programme personnalisé</li>
+        <li>Support écrit inclus</li>
+        <li>Flexibilité horaire</li>
+        <li>Zoom / Teams / Google Meet</li>
+      </ul>
+      <a href="#contact" class="price-cta">Réserver</a>
+    </div>
+    <div class="price-card featured">
+      <div class="featured-badge">Populaire</div>
+      <div class="price-tier">Pack</div>
+      <div class="price-name">10 cours</div>
+      <div class="price-amount"><sup>€</sup>360</div>
+      <div class="price-unit">soit 36€/h · économisez 40€</div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li>10 heures de cours</li>
+        <li>Bilan de progression inclus</li>
+        <li>Supports pédagogiques</li>
+        <li>Accès ressources en ligne</li>
+        <li>Présentiel ou en ligne</li>
+      </ul>
+      <a href="#contact" class="price-cta">Réserver ce pack</a>
+    </div>
+    <div class="price-card">
+      <div class="price-tier">Entreprise</div>
+      <div class="price-name">Formation pro</div>
+      <div class="price-amount" style="font-size:2rem">Sur devis</div>
+      <div class="price-unit">groupes ou individuel</div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li>Audit linguistique gratuit</li>
+        <li>Programme sur mesure</li>
+        <li>Attestation de formation</li>
+        <li>Facturation entreprise</li>
+        <li>CPF / OPCO éligible</li>
+      </ul>
+      <a href="#contact" class="price-cta">Demander un devis</a>
+    </div>
+  </div>
+</section>
+
+<!-- TEMOIGNAGES -->
+<section id="temoignages">
+  <div class="testi-header">
+    <div class="section-label" style="color:var(--gold)">Témoignages</div>
+    <h2 class="section-title" style="color:var(--cream)">Ce que disent mes <em style="color:var(--gold-light)">élèves</em></h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">« Cian a complètement transformé ma façon de parler anglais. Sa patience et son humour irlandais rendent chaque cours un vrai plaisir. J'ai décroché mon poste à l'international grâce à lui ! »</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👩</div>
+        <div>
+          <div class="testi-name">Sophie M.</div>
+          <div class="testi-role">Responsable marketing, La Rochelle</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">« J'ai préparé mon IELTS avec Cian en 3 mois et j'ai obtenu un 7.5. Sa méthode est très efficace et les cours en ligne sont aussi bons qu'en présentiel. Je recommande sans hésiter. »</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👨</div>
+        <div>
+          <div class="testi-name">Thomas L.</div>
+          <div class="testi-role">Étudiant en master, Paris</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">« Nous avons fait appel à Cian pour former notre équipe commerciale. Les résultats ont été immédiats lors de nos réunions avec nos clients anglophones. Formateur exceptionnel. »</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👩</div>
+        <div>
+          <div class="testi-name">Isabelle R.</div>
+          <div class="testi-role">DRH, PME rochelaise</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-info">
+    <div class="section-label">Contact</div>
+    <h2 class="section-title">Commençons <em>ensemble</em></h2>
+    <p>Envie de progresser en anglais ? Le premier cours d'essai est offert, sans engagement. Contactez-moi pour qu'on discute de vos objectifs.</p>
+    <div class="contact-methods">
+      <a href="mailto:cian@englishwithcian.fr" class="contact-method">
+        <div class="method-icon">✉️</div>
+        <div>
+          <div class="method-label">Email</div>
+          <div class="method-value">cian@englishwithcian.fr</div>
+        </div>
+      </a>
+      <a href="tel:+33600000000" class="contact-method">
+        <div class="method-icon">📞</div>
+        <div>
+          <div class="method-label">Téléphone / WhatsApp</div>
+          <div class="method-value">+33 6 00 00 00 00</div>
+        </div>
+      </a>
+      <a href="#" class="contact-method">
+        <div class="method-icon">📍</div>
+        <div>
+          <div class="method-label">Zone d'intervention</div>
+          <div class="method-value">La Rochelle &amp; en ligne (monde entier)</div>
+        </div>
+      </a>
+      <a href="#" class="contact-method">
+        <div class="method-icon">🕐</div>
+        <div>
+          <div class="method-label">Disponibilités</div>
+          <div class="method-value">Lun–Sam · 8h–20h · Flexible</div>
+        </div>
+      </a>
+    </div>
+  </div>
+  <div class="contact-form">
+    <div class="form-title">Demandez votre cours d'essai gratuit</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Prénom</label>
+        <input type="text" placeholder="Marie" />
+      </div>
+      <div class="form-group">
+        <label>Nom</label>
+        <input type="text" placeholder="Dupont" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" placeholder="marie@exemple.com" />
+    </div>
+    <div class="form-group">
+      <label>Type de cours</label>
+      <select>
+        <option>Conversation &amp; Fluidité</option>
+        <option>Business English</option>
+        <option>Préparation IELTS / TOEFL / TOEIC</option>
+        <option>Cours pour enfants / ados</option>
+        <option>Formation en entreprise</option>
+        <option>Anglais intensif / Voyage</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Format souhaité</label>
+      <select>
+        <option>En ligne (Zoom / Teams)</option>
+        <option>Présentiel à La Rochelle</option>
+        <option>Les deux</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Message (optionnel)</label>
+      <textarea placeholder="Parlez-moi un peu de vos objectifs et de votre niveau actuel…"></textarea>
+    </div>
+    <button class="form-submit" onclick="this.textContent='Message envoyé ✓'; this.style.background='var(--emerald)'">
+      Envoyer ma demande
+    </button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    English with Cian
+    <span>Professeur d'Anglais Certifié CELTA · La Rochelle &amp; En Ligne</span>
+  </div>
+  <div class="footer-links">
+    <a href="#about">À propos</a>
+    <a href="#services">Cours</a>
+    <a href="#tarifs">Tarifs</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">© 2024 · Cian · La Rochelle 🇫🇷 🇮🇪</div>
+</footer>
+
+</body>
+</html>
